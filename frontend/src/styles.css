@@ -1,0 +1,561 @@
+:root {
+  --bg-color: #f4f2f9;
+  --text-color: #1a1a1a;
+  --secondary-bg: #fff;
+  --accent: #a855f7;
+  --button-bg: #d8b4fe;
+
+  /* Added for message bubbles */
+  --bot-bubble: #fce2db;
+  --user-bubble: #cdb4db;
+  /* 50% transparency variants */
+  --bot-bubble-50: rgba(252, 226, 219, 0.5);
+  --user-bubble-50: rgba(205, 180, 219, 0.5);
+}
+
+[data-theme='dark'] {
+  --bg-color: #131126;
+  --text-color: #f9f9f9;
+  --secondary-bg: #1a182f;
+  --accent: #a855f7;
+  --button-bg: #fcd2e6;
+
+  /* Added for dark theme bubbles */
+  --bot-bubble: #33334d;
+  --user-bubble: #9a79ff;
+  /* 50% transparency variants */
+  --bot-bubble-50: rgba(51, 51, 77, 0.5);
+  --user-bubble-50: rgba(154, 121, 255, 0.5);
+}
+
+/* -----------------------
+   Global Styles
+------------------------ */
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden; /* Prevent body from scrolling */
+  height: 100vh; /* Full viewport height */
+}
+
+html {
+  overflow: hidden; /* Prevent html from scrolling */
+  height: 100vh; /* Full viewport height */
+}
+
+/* -----------------------
+   Header
+------------------------ */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--secondary-bg);
+  padding: 15px 30px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  height: 80px; /* Increased height to accommodate tagline */
+  flex-shrink: 0; /* Prevent header from shrinking */
+  box-sizing: border-box;
+}
+
+.header-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.header-title h1 {
+  font-size: 1.5rem;
+  margin: 0;
+  margin-bottom: 2px;
+}
+
+.tagline {
+  font-size: 0.8rem;
+  margin: 0;
+  color: gray;
+  font-style: italic;
+}
+
+.logo {
+  font-size: 1.5rem;
+}
+
+.subtitle {
+  font-size: 0.8rem;
+  margin-top: 2px;
+  color: gray;
+}
+
+.header-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.button.saferoom {
+  background-color: var(--button-bg);
+  border: none;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* -----------------------
+   Buttons
+------------------------ */
+button {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--text-color);
+  font-size: 1.1rem;
+}
+
+/* -----------------------
+   Login
+------------------------ */
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.login-header h1 {
+  font-size: 2.2rem;
+  margin: 0;
+}
+
+.login-header p {
+  margin-top: 6px;
+  color: gray;
+  font-size: 0.9rem;
+}
+
+.login-box {
+  background-color: var(--secondary-bg);
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  width: 320px;
+}
+
+.login-box h2 {
+  margin-bottom: 20px;
+}
+
+.login-box input {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin: 12px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+/* Password field with visibility toggle */
+.password-field {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 12px 0; /* match input vertical spacing */
+  overflow: hidden; /* keep eye icon visually inside the field bounds */
+}
+
+.password-field input {
+  width: 100%;
+  padding-right: 42px; /* space for the eye icon */
+  box-sizing: border-box;
+}
+
+.toggle-visibility {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  color: #555;
+  width: auto;
+  border-radius: 0;
+}
+
+.toggle-visibility svg {
+  display: block;
+}
+
+.terms-row {
+  display: flex;
+  align-items: center; /* align checkbox with text */
+  gap: 0;
+  text-align: left;
+  margin: 8px 0 4px 0;
+  font-size: 0.9rem;
+}
+
+.terms-row input[type="checkbox"] {
+  margin: 0; /* keep aligned with text */
+  width: 14px;
+  height: 14px;
+  transform: scale(0.85);
+  transform-origin: left center;
+}
+
+/* Custom styled checkbox */
+.terms-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #c9c9c9;
+  border-radius: 4px;
+  display: inline-grid;
+  place-content: center;
+  background-color: #fff;
+  margin: 0;
+}
+
+.terms-checkbox:focus { outline: none; box-shadow: 0 0 0 3px rgba(168,85,247,0.25); }
+.terms-checkbox:hover { border-color: #b5b5b5; }
+.terms-checkbox:checked { border-color: var(--accent); background-color: var(--accent); }
+.terms-checkbox:checked::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  margin-top: -2px;
+}
+
+.terms-text { white-space: nowrap; }
+
+.terms-row a {
+  color: var(--accent);
+}
+
+.login-box button:not(.google-btn):not(.toggle-visibility) {
+  background-color: var(--accent);
+  color: white;
+  padding: 10px;
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Button group for vertical spacing between actions */
+.btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+  align-items: center; /* center buttons horizontally */
+}
+
+/* Professional Google button */
+.login-box .google-btn {
+  background-color: #ffffff;
+  color: #1a1a1a;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  width: 100%;
+  padding: 5px; /* half height compared to other buttons */
+  border-radius: 8px;
+  line-height: 1; /* keep icon/text vertically centered */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.login-box .google-btn svg {
+  display: block; /* avoid baseline offsets */
+  width: 20px;
+  height: 20px;
+}
+
+/* Ensure all main buttons inside auth box are centered and full width */
+.login-box button:not(.google-btn):not(.toggle-visibility) {
+  display: block;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.login-box .google-btn:hover {
+  background-color: #fafafa;
+  border-color: #dcdcdc;
+}
+
+.signup-text {
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.auth-switch {
+  margin-top: 12px;
+  font-size: 0.95rem;
+}
+
+/* -----------------------
+   Chat Container
+------------------------ */
+.chat-container {
+  padding: 20px;
+  height: calc(100vh - 80px); /* Account for increased header height */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* Prevent container from scrolling */
+  box-sizing: border-box;
+}
+
+.messages {
+  overflow-y: auto; /* Only messages area scrolls when content overflows */
+  flex: 1; /* Take up remaining space */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0; /* Allow flex item to shrink */
+  padding-top: 5px; /* Add top padding to move content down */
+}
+
+.input-area {
+  flex-shrink: 0; /* Prevent input area from shrinking */
+  padding-top: 10px;
+}
+
+.input-box {
+  display: flex;
+  gap: 10px;
+}
+
+.input-box input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+}
+
+.input-box button {
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 20px;
+}
+
+/* -----------------------
+   Message Bubbles
+------------------------ */
+.message {
+  max-width: 70%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  line-height: 1.4;
+  word-wrap: break-word;
+  background-color: var(--bot-bubble);
+}
+
+.message.bot {
+  background-color: var(--bot-bubble-50);
+  align-self: flex-start;
+}
+
+.message.user {
+  background-color: var(--user-bubble-50);
+  align-self: flex-end;
+}
+
+/* Timestamp: very small and subtle */
+.message-time {
+  font-size: 0.65rem;
+  opacity: 0.6;
+  margin-top: 2px;
+}
+
+/* -----------------------
+   Typing Indicator
+------------------------ */
+.typing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  align-self: flex-start;
+}
+
+.typing-indicator span {
+  display: block;
+  width: 8px;
+  height: 8px;
+  background-color: var(--text-color); /* ← Changed from bot-bubble to text-color */
+  border-radius: 50%;
+  animation: blink 1.4s infinite ease-in-out both;
+}
+
+
+.typing-indicator span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes blink {
+  0% {
+    opacity: 0.2;
+    transform: translateY(0);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+  40% {
+    opacity: 0.2;
+    transform: translateY(0);
+  }
+}
+
+/* -----------------------
+   Animation for Welcome
+------------------------ */
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.welcome-message {
+  animation: fadeSlideUp 1s ease forwards;
+}
+
+/* -----------------------
+   Saferoom Styling
+------------------------ */
+.saferoom-container {
+  text-align: center;
+  padding: 50px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.saferoom-container h2 {
+  margin-bottom: 10px;
+}
+
+.saferoom-container p {
+  max-width: 500px;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.saferoom-container img {
+  width: 250px;
+  margin-bottom: 20px;
+}
+
+.back-button {
+  background-color: var(--button-bg);
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.back-button:hover {
+  background-color: var(--accent);
+  color: white;
+}
+
+/* -----------------------
+   Links Styling
+------------------------ */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+a:visited {
+  color: inherit;
+}
+.history-container {
+  padding: 30px;
+  min-height: 100vh;
+}
+
+.history-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.history-message {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background-color: var(--secondary-bg);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.history-message.user {
+  border-left: 5px solid var(--accent);
+}
+
+.history-message.bot {
+  border-left: 5px solid var(--button-bg);
+}
+
+.history-sender {
+  font-weight: bold;
+}
+
+.history-text {
+  margin: 5px 0;
+}
+
+.history-time {
+  font-size: 0.8rem;
+  color: gray;
+}
+
+.back-button {
+  background-color: var(--button-bg);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+

@@ -1,0 +1,5 @@
+Flask
+Flask-CORS
+python-dotenv
+requests
+  # Built-in, no need to install
